@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Demo Checkout — iPay88</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Demo Checkout (iPay88 OPSG)</h1>
+
+    <form id="checkout" action="/ipay88/create_request" method="post" class="card">
+        <label>Amount (MYR)</label>
+            <input name="Amount" placeholder="1.00" value="1.00" required/><br>
+
+        <label>Currency</label>
+            <input name="Currency" value="MYR" required/><br>
+
+        <label>PaymentId</label>
+            <input name="PaymentId" value="538" required/><br>
+
+        <label>Product Description</label>
+            <input name="ProdDesc" value="Demo product" required/><br>
+
+        <label>Customer Name</label>
+            <input name="UserName" value="Tan Ming Wei" required/><br>
+
+        <label>Email</label>
+            <input name="UserEmail" value="mingwei.tan@cognixus.com" required/><br>
+
+        <label>Contact</label>
+            <input name="UserContact" value="0186609982" required/><br>
+
+        <label>Remark (optional)</label>
+            <input name="Remark" value="" /><br>
+
+        <div class="actions">
+            <button type="submit">Proceed to iPay88</button>
+        </div>
+      </p>
+    </form>
+  </main>
+</body>
+</html>
