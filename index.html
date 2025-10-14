@@ -3,41 +3,51 @@
 <head>
   <meta charset="utf-8" />
   <title>Demo Checkout — iPay88</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="container">
-    <h1>Demo Checkout (iPay88 OPSG)</h1>
-
-    <form id="checkout" action="/ipay88/create_request" method="post" class="card">
-        <label>Amount (MYR)</label>
-            <input name="Amount" placeholder="1.00" value="1.00" required/><br>
-
-        <label>Currency</label>
-            <input name="Currency" value="MYR" required/><br>
-
-        <label>PaymentId</label>
-            <input name="PaymentId" value="538" required/><br>
-
-        <label>Product Description</label>
-            <input name="ProdDesc" value="Demo product" required/><br>
-
+    <h1>User Information</h1>
+    <form id="checkout" action="/ipay88/create_request" method="post">
+    <div class="card">
         <label>Customer Name</label>
             <input name="UserName" value="Tan Ming Wei" required/><br>
 
         <label>Email</label>
-            <input name="UserEmail" value="mingwei.tan@cognixus.com" required/><br>
+            <input type="email" name="UserEmail" value="mingwei.tan@cognixus.com" required/><br>
 
         <label>Contact</label>
-            <input name="UserContact" value="0186609982" required/><br>
+            <input type="tel" name="UserContact" value="0186609982" required/><br>  
+    </div><br>
+
+    <h1>Select a meal</h1>
+    <div class="card">
+        <label>
+            <input type="radio" name="ProdDesc" value="Set A|1.00" required> Set A — RM1.00
+        </label><br>
+
+        <label>
+            <input type="radio" name="ProdDesc" value="Set B|1.00"> Set B — RM1.00
+        </label><br>
+
+        <label>
+            <input type="radio" name="ProdDesc" value="Set C|1.00"> Set C — RM1.00
+        </label><br><br>
+
+        <label>Payment Method</label>
+            <select name="PaymentId" required>
+                <option value="">Please Select</option>
+                <option value="2">Credit Card</option>
+                <option value="16">FPX</option>
+                <option value="538">Touch 'n Go eWallet</option>
+            </select>
 
         <label>Remark (optional)</label>
             <input name="Remark" value="" /><br>
-
-        <div class="actions">
+    </div>
+    <div class="actions" style="margin-top:12px;"> 
             <button type="submit">Proceed to iPay88</button>
-        </div>
-      </p>
+    </div>
     </form>
   </main>
 </body>
